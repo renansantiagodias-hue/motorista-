@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RotaCerta | Vagas de Emprego para Motoristas</title>
+    <!-- Carregamento do Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregamento da fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Animação suave para modais */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-animate {
+            animation: fadeInScale 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Cabeçalho / Navegação -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-amber-500 text-slate-900 p-2 rounded-xl font-bold flex items-center justify-center">
+                    <i data-lucide="truck" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight">Rota<span class="text-amber-400">Certa</span></span>
+                    <span class="hidden sm:inline-block text-xs text-slate-400 ml-2 border-l border-slate-700 pl-2">Empregos na Estrada</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="abrirModalPublicar()" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 text-sm font-medium px-4 py-2 rounded-xl transition flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Anunciar Vaga</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Hero & Barra de Filtros -->
+    <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                100% Focado em Transporte, Logística e Mobilidade
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
+                Encontre sua próxima vaga como <span class="text-amber-400">Motorista</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+                Filtre oportunidades reais por categoria da sua CNH, região e requisitos como EAR. Candidate-se em menos de 1 minuto.
+            </p>
+
+            <!-- Card de Busca e Filtros -->
+            <div class="bg-white text-slate-800 p-4 sm:p-6 rounded-2xl shadow-xl text-left">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <!-- Campo Palavra-Chave -->
+                    <div class="md:col-span-5">
+                        <label for="filtro-busca" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Cargo ou Palavra-chave</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3 top-3"></i>
+                            <input type="text" id="filtro-busca" placeholder="Ex: Carreteiro, Entregador, Van, Executivo..."
+                                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- Filtro Cidade / Região -->
+                    <div class="md:col-span-4">
+                        <label for="filtro-cidade" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Cidade / Região</label>
+                        <div class="relative">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-slate-400 absolute left-3 top-3"></i>
+                            <select id="filtro-cidade" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 transition appearance-none">
+                                <option value="">Todas as cidades</option>
+                                <option value="Curitiba - PR">Curitiba e Região - PR</option>
+                                <option value="Londrina - PR">Londrina - PR</option>
+                                <option value="Maringá - PR">Maringá - PR</option>
+                                <option value="São Paulo - SP">São Paulo - SP</option>
+                                <option value="Campinas - SP">Campinas - SP</option>
+                                <option value="Joinville - SC">Joinville - SC</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Filtro EAR -->
+                    <div class="md:col-span-3">
+                        <label for="filtro-ear" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Observação EAR</label>
+                        <select id="filtro-ear" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 transition">
+                            <option value="">Qualquer (Com ou sem EAR)</option>
+                            <option value="sim">Exige EAR na CNH</option>
+                            <option value="nao">Não exige EAR</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Seletor Rápido por Categoria de CNH -->
+                <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase mr-1">Categoria CNH:</span>
+                        <button type="button" data-cnh="" class="btn-cnh active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-900 shadow-sm transition">
+                            Todas
+                        </button>
+                        <button type="button" data-cnh="A" class="btn-cnh px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Cat. A (Moto)
+                        </button>
+                        <button type="button" data-cnh="B" class="btn-cnh px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Cat. B (Leves/Vans)
+                        </button>
+                        <button type="button" data-cnh="C" class="btn-cnh px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Cat. C (Toco/Truck)
+                        </button>
+                        <button type="button" data-cnh="D" class="btn-cnh px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Cat. D (Ônibus/Vans)
+                        </button>
+                        <button type="button" data-cnh="E" class="btn-cnh px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Cat. E (Carreta/Bitrem)
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="limparFiltros()" class="text-xs font-medium text-slate-500 hover:text-amber-600 underline transition">
+                        Limpar filtros
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Área Principal: Listagem de Vagas -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-800">
+                Vagas disponíveis <span id="contador-vagas" class="text-sm font-normal text-slate-500 ml-1">(0 encontradas)</span>
+            </h2>
+            <div class="text-xs text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                <span>Vagas verificadas para contratação imediata</span>
+            </div>
+        </div>
+
+        <!-- Grid de Cards de Vagas -->
+        <div id="lista-vagas" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Os cards serão renderizados via JavaScript -->
+        </div>
+
+        <!-- Estado Vazio (Quando nenhum filtro combina) -->
+        <div id="estado-vazio" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm px-4">
+            <div class="bg-slate-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">Nenhuma vaga encontrada com esses filtros</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">
+                Tente selecionar outra categoria de CNH, remover o filtro de cidade ou limpar a busca por palavra-chave.
+            </p>
+            <button onclick="limparFiltros()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+                Mostrar todas as vagas
+            </button>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-slate-900 text-slate-400 py-8 px-4 sm:px-6 lg:px-8 mt-12 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white">Rota<span class="text-amber-400">Certa</span></span>
+                <span>&copy; 2026 - Portal de Empregos para Motoristas.</span>
+            </div>
+            <p class="text-xs text-slate-500 text-center sm:text-right">
+                Hospedado via GitHub Pages • Candidatura 100% gratuita para motoristas.
+            </p>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: Detalhes da Vaga + Candidatura Rápida -->
+    <div id="modal-vaga" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden modal-animate my-8">
+            <!-- Topo do Modal -->
+            <div class="bg-slate-900 text-white p-6 flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span id="modal-cnh-badge" class="bg-amber-500 text-slate-900 text-xs font-extrabold px-2.5 py-1 rounded-lg">CNH B</span>
+                        <span id="modal-ear-badge" class="bg-slate-700 text-slate-200 text-xs font-medium px-2.5 py-1 rounded-lg">Exige EAR</span>
+                        <span id="modal-tipo-badge" class="bg-emerald-500/20 text-emerald-300 text-xs font-medium px-2.5 py-1 rounded-lg">CLT</span>
+                    </div>
+                    <h3 id="modal-titulo" class="text-xl sm:text-2xl font-bold">Título da Vaga</h3>
+                    <p id="modal-empresa" class="text-slate-300 text-sm mt-1">Nome da Transportadora • Cidade - UF</p>
+                </div>
+                <button onclick="fecharModalVaga()" class="text-slate-400 hover:text-white p-1.5 rounded-xl bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Corpo do Modal -->
+            <div class="p-6 max-h-[75vh] overflow-y-auto space-y-6">
+                <!-- Resumo Salário & Horário -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <span class="text-xs text-slate-500 block">Remuneração</span>
+                        <strong id="modal-salario" class="text-base text-emerald-700 font-bold">R$ 2.500,00</strong>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block">Escala / Horário</span>
+                        <strong id="modal-escala" class="text-sm text-slate-800 font-semibold">Segunda a Sexta</strong>
+                    </div>
+                </div>
+
+                <!-- Descrição e Benefícios -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-2">Atividades e Requisitos</h4>
+                    <p id="modal-descricao" class="text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-2">Benefícios Oferecidos</h4>
+                    <ul id="modal-beneficios" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-600">
+                        <!-- Preenchido via JS -->
+                    </ul>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Formulário de Candidatura Rápida -->
+                <div id="area-formulario-candidatura">
+                    <h4 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4 text-amber-500"></i>
+                        <span>Candidatura Rápida</span>
+                    </h4>
+                    <p class="text-xs text-slate-500 mb-4">Preencha seus dados abaixo para enviar seu perfil diretamente ao recrutador.</p>
+
+                    <form id="form-candidatura" onsubmit="enviarCandidatura(event)" class="space-y-4">
+                        <input type="hidden" id="candidato-vaga-id">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
+                                <input type="text" id="candidato-nome" required placeholder="Seu nome completo"
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp com DDD *</label>
+                                <input type="tel" id="candidato-telefone" required placeholder="(41) 99999-9999"
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Sua Categoria de CNH *</label>
+                                <select id="candidato-cnh" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                                    <option value="">Selecione...</option>
+                                    <option value="A">Categoria A</option>
+                                    <option value="B">Categoria B</option>
+                                    <option value="AB">Categoria AB</option>
+                                    <option value="C">Categoria C</option>
+                                    <option value="D">Categoria D</option>
+                                    <option value="E">Categoria E</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Possui EAR na CNH? *</label>
+                                <select id="candidato-ear" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                                    <option value="Sim">Sim, possuo EAR</option>
+                                    <option value="Não">Não possuo EAR</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Resumo da sua experiência (Opcional)</label>
+                            <textarea id="candidato-mensagem" rows="2" placeholder="Ex: Tenho 3 anos de experiência com entregas urbanas e conheço bem a região..."
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-3 pt-2">
+                            <button type="button" onclick="fecharModalVaga()" class="px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-2.5 rounded-xl text-sm shadow-md transition flex items-center gap-2">
+                                <span>Enviar Candidatura</span>
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Mensagem de Confirmação após envio -->
+                <div id="feedback-candidatura" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="check" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-emerald-900 mb-1">Candidatura Enviada com Sucesso!</h4>
+                    <p id="feedback-texto" class="text-sm text-emerald-700 mb-4"></p>
+                    <button type="button" onclick="fecharModalVaga()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2 rounded-xl text-sm transition">
+                        Voltar para as vagas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Publicar Nova Vaga (Permite testar adição de vagas dinamicamente) -->
+    <div id="modal-publicar" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden modal-animate my-8">
+            <div class="bg-slate-900 text-white p-5 flex items-center justify-between">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-amber-400"></i>
+                    <span>Anunciar Vaga de Motorista</span>
+                </h3>
+                <button onclick="fecharModalPublicar()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="adicionarNovaVaga(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Título da Vaga *</label>
+                    <input type="text" id="nova-titulo" required placeholder="Ex: Motorista Entregador Van"
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Empresa *</label>
+                        <input type="text" id="nova-empresa" required placeholder="Ex: TransLog Brasil"
+                            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Cidade / UF *</label>
+                        <select id="nova-cidade" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                            <option value="Curitiba - PR">Curitiba - PR</option>
+                            <option value="Londrina - PR">Londrina - PR</option>
+                            <option value="Maringá - PR">Maringá - PR</option>
+                            <option value="São Paulo - SP">São Paulo - SP</option>
+                            <option value="Campinas - SP">Campinas - SP</option>
+                            <option value="Joinville - SC">Joinville - SC</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">CNH Exigida *</label>
+                        <select id="nova-cnh" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                            <option value="A">Cat. A</option>
+                            <option value="B" selected>Cat. B</option>
+                            <option value="C">Cat. C</option>
+                            <option value="D">Cat. D</option>
+                            <option value="E">Cat. E</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Exige EAR? *</label>
+                        <select id="nova-ear" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                            <option value="sim">Sim</option>
+                            <option value="nao">Não</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Salário *</label>
+                        <input type="text" id="nova-salario" required placeholder="R$ 2.400,00"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descrição da Vaga *</label>
+                    <textarea id="nova-descricao" required rows="3" placeholder="Descreva a rota, tipo de veículo e requisitos..."
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="fecharModalPublicar()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
+                    <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-5 py-2 rounded-xl text-sm">Publicar Agora</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Principal da Aplicação -->
+    <script>
+        // Banco de dados inicial de vagas (simulado em memória/localStorage para funcionar 100% estático no GitHub Pages)
+        const vagasIniciais = [
+            {
+                id: 1,
+                titulo: "Motorista Entregador (Fiorino / Van)",
+                empresa: "Expresso Sul Logística",
+                cidade: "Curitiba - PR",
+                cnh: "B",
+                ear: "sim",
+                salario: "R$ 2.350,00 + Prêmio",
+                tipo: "CLT",
+                escala: "Segunda a Sábado (07:30 às 16:30)",
+                publicadoHa: "Hoje",
+                descricao: "Realizar entregas e coletas de encomendas fracionadas em Curitiba e Região Metropolitana utilizando veículo utilitário da empresa. Necessário conhecimento básico de aplicativos de rota (Google Maps/Waze) e boa comunicação com clientes.",
+                beneficios: ["Vale Alimentação R$ 650/mês", "Vale Transporte", "Seguro de Vida", "Prêmio por Assiduidade"]
+            },
+            {
+                id: 2,
+                titulo: "Motorista Carreteiro (Bitrem / Rodotrem)",
+                empresa: "Rodocarga Transportes Pesados",
+                cidade: "Londrina - PR",
+                cnh: "E",
+                ear: "sim",
+                salario: "R$ 3.800,00 + Diárias + Comissão",
+                tipo: "CLT",
+                escala: "Viagens Interestaduais (Sul e Sudeste)",
+                publicadoHa: "Ontem",
+                descricao: "Transporte de grãos e cargas paletizadas em rotas entre Paraná, São Paulo e Santa Catarina. Exige experiência comprovada em carreta, curso MOPP atualizado e compromisso com direção defensiva e horários.",
+                beneficios: ["Diárias de Viagem", "Plano de Saúde Unimed", "Vale Alimentação", "Premiação por Economia de Diesel"]
+            },
+            {
+                id: 3,
+                titulo: "Motorista de Caminhão Toco / Truck",
+                empresa: "Distribuidora Alimentos Paraná",
+                cidade: "Maringá - PR",
+                cnh: "C",
+                ear: "sim",
+                salario: "R$ 2.890,00",
+                tipo: "CLT",
+                escala: "Segunda a Sexta (06:30 às 16:18)",
+                publicadoHa: "Há 2 dias",
+                descricao: "Abastecimento de supermercados e atacadistas na região norte do Paraná. Acompanha ajudante para descarga. Necessário zelo pela manutenção preventiva do caminhão e conferência de notas fiscais.",
+                beneficios: ["Vale Refeição", "Cesta Básica", "Plano Odontológico", "Convênio Farmácia"]
+            },
+            {
+                id: 4,
+                titulo: "Motoboy / Entregador Express",
+                empresa: "FarmaRápida Distribuição",
+                cidade: "Curitiba - PR",
+                cnh: "A",
+                ear: "sim",
+                salario: "R$ 2.150,00 + Periculosidade (30%)",
+                tipo: "CLT",
+                escala: "Escala 6x1 (Turno Tarde/Noite)",
+                publicadoHa: "Hoje",
+                descricao: "Entrega rápida de medicamentos e produtos farmacêuticos com moto fornecida pela empresa (manutenção e combustível por conta da empresa). Buscamos profissionais responsáveis e atentos às leis de trânsito.",
+                beneficios: ["Adicional de Periculosidade 30%", "Moto da Empresa", "Vale Alimentação", "Seguro de Vida"]
+            },
+            {
+                id: 5,
+                titulo: "Motorista de Ônibus Urbano / Fretamento",
+                empresa: "Viação Metropolitana",
+                cidade: "São Paulo - SP",
+                cnh: "D",
+                ear: "sim",
+                salario: "R$ 3.450,00",
+                tipo: "CLT",
+                escala: "Turnos alternados (Manhã ou Tarde)",
+                publicadoHa: "Há 3 dias",
+                descricao: "Transporte corporativo de colaboradores de indústrias em rotas fixas. Indispensável possuir Curso de Transporte Coletivo de Passageiros averbado na CNH e postura cordial.",
+                beneficios: ["Vale Alimentação R$ 800/mês", "Assistência Médica", "PLR Anual", "Passe Livre"]
+            },
+            {
+                id: 6,
+                titulo: "Motorista Particular / Executivo",
+                empresa: "Grupo Empresarial Horizonte",
+                cidade: "Campinas - SP",
+                cnh: "B",
+                ear: "nao",
+                salario: "R$ 3.100,00",
+                tipo: "CLT",
+                escala: "Segunda a Sexta (08:00 às 18:00)",
+                publicadoHa: "Há 1 dia",
+                descricao: "Atendimento a diretoria executiva, deslocamentos para aeroportos (Viracopos/Guarulhos), reuniões e pequenas demandas administrativas. Exige discrição, pontualidade rigorosa e direção suave.",
+                beneficios: ["Vale Refeição R$ 35/dia", "Plano de Saúde", "Seguro de Vida", "Celular Corporativo"]
+            }
+        ];
+
+        // Estado atual dos filtros
+        let vagas = JSON.parse(localStorage.getItem('rotacerta_vagas')) || vagasIniciais;
+        let cnhSelecionada = "";
+
+        // Inicialização ao carregar a página
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+            renderizarVagas();
+
+            // Listeners de filtro em tempo real
+            document.getElementById("filtro-busca").addEventListener("input", renderizarVagas);
+            document.getElementById("filtro-cidade").addEventListener("change", renderizarVagas);
+            document.getElementById("filtro-ear").addEventListener("change", renderizarVagas);
+
+            // Listeners nos botões de CNH
+            document.querySelectorAll(".btn-cnh").forEach(botao => {
+                botao.addEventListener("click", () => {
+                    document.querySelectorAll(".btn-cnh").forEach(b => {
+                        b.classList.remove("bg-amber-500", "text-slate-900", "shadow-sm");
+                        b.classList.add("bg-slate-100", "text-slate-700");
+                    });
+                    botao.classList.remove("bg-slate-100", "text-slate-700");
+                    botao.classList.add("bg-amber-500", "text-slate-900", "shadow-sm");
+
+                    cnhSelecionada = botao.getAttribute("data-cnh");
+                    renderizarVagas();
+                });
+            });
+        });
+
+        // Função principal de filtragem e renderização dos cards
+        function renderizarVagas() {
+            const termoBusca = document.getElementById("filtro-busca").value.toLowerCase().trim();
+            const cidadeFiltro = document.getElementById("filtro-cidade").value;
+            const earFiltro = document.getElementById("filtro-ear").value;
+
+            const vagasFiltradas = vagas.filter(vaga => {
+                const matchBusca = !termoBusca ||
+                    vaga.titulo.toLowerCase().includes(termoBusca) ||
+                    vaga.empresa.toLowerCase().includes(termoBusca) ||
+                    vaga.descricao.toLowerCase().includes(termoBusca);
+
+                const matchCidade = !cidadeFiltro || vaga.cidade === cidadeFiltro;
+                const matchCnh = !cnhSelecionada || vaga.cnh === cnhSelecionada;
+                const matchEar = !earFiltro || vaga.ear === earFiltro;
+
+                return matchBusca && matchCidade && matchCnh && matchEar;
+            });
+
+            const container = document.getElementById("lista-vagas");
+            const estadoVazio = document.getElementById("estado-vazio");
+            const contador = document.getElementById("contador-vagas");
+
+            contador.textContent = `(${vagasFiltradas.length} ${vagasFiltradas.length === 1 ? 'encontrada' : 'encontradas'})`;
+
+            if (vagasFiltradas.length === 0) {
+                container.innerHTML = "";
+                estadoVazio.classList.remove("hidden");
+                return;
+            }
+
+            estadoVazio.classList.add("hidden");
+            container.innerHTML = vagasFiltradas.map(vaga => `
+                <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-amber-400 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="bg-slate-900 text-amber-400 text-xs font-extrabold px-2.5 py-1 rounded-lg">
+                                    CNH ${vaga.cnh}
+                                </span>
+                                <span class="${vaga.ear === 'sim' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'} text-xs font-semibold px-2.5 py-1 rounded-lg">
+                                    ${vaga.ear === 'sim' ? 'Exige EAR' : 'Sem EAR'}
+                                </span>
+                            </div>
+                            <span class="text-xs text-slate-400 font-medium">${vaga.publicadoHa}</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-slate-900 mb-1 leading-snug">${vaga.titulo}</h3>
+                        <p class="text-sm text-slate-500 font-medium mb-3 flex items-center gap-1.5">
+                            <i data-lucide="building-2" class="w-4 h-4 text-slate-400"></i>
+                            <span>${vaga.empresa}</span>
+                        </p>
+
+                        <p class="text-sm text-slate-600 line-clamp-2 mb-4">
+                            ${vaga.descricao}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 mb-4">
+                            <span class="flex items-center gap-1 font-medium">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-500"></i>
+                                ${vaga.cidade}
+                            </span>
+                            <span class="font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                                ${vaga.salario}
+                            </span>
+                        </div>
+
+                        <button onclick="abrirModalVaga(${vaga.id})"
+                            class="w-full bg-slate-900 hover:bg-amber-500 text-white hover:text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <span>Ver Detalhes e Candidatar-se</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+
+            lucide.createIcons();
+        }
+
+        // Limpa todos os filtros ativos
+        function limparFiltros() {
+            document.getElementById("filtro-busca").value = "";
+            document.getElementById("filtro-cidade").value = "";
+            document.getElementById("filtro-ear").value = "";
+            cnhSelecionada = "";
+
+            document.querySelectorAll(".btn-cnh").forEach(b => {
+                b.classList.remove("bg-amber-500", "text-slate-900", "shadow-sm");
+                b.classList.add("bg-slate-100", "text-slate-700");
+            });
+            const btnTodas = document.querySelector('.btn-cnh[data-cnh=""]');
+            btnTodas.classList.remove("bg-slate-100", "text-slate-700");
+            btnTodas.classList.add("bg-amber-500", "text-slate-900", "shadow-sm");
+
+            renderizarVagas();
+        }
+
+        // Abre o modal de detalhes e candidatura
+        function abrirModalVaga(id) {
+            const vaga = vagas.find(v => v.id === id);
+            if (!vaga) return;
+
+            document.getElementById("candidato-vaga-id").value = vaga.id;
+            document.getElementById("modal-titulo").textContent = vaga.titulo;
+            document.getElementById("modal-empresa").textContent = `${vaga.empresa} • ${vaga.cidade}`;
+            document.getElementById("modal-cnh-badge").textContent = `CNH Categoria ${vaga.cnh}`;
+            document.getElementById("modal-ear-badge").textContent = vaga.ear === "sim" ? "Exige EAR na CNH" : "Não exige EAR";
+            document.getElementById("modal-tipo-badge").textContent = vaga.tipo;
+            document.getElementById("modal-salario").textContent = vaga.salario;
+            document.getElementById("modal-escala").textContent = vaga.escala;
+            document.getElementById("modal-descricao").textContent = vaga.descricao;
+
+            // Pré-seleciona a CNH exigida no formulário para facilitar
+            document.getElementById("candidato-cnh").value = vaga.cnh;
+
+            const listaBeneficios = document.getElementById("modal-beneficios");
+            listaBeneficios.innerHTML = vaga.beneficios.map(b => `
+                <li class="flex items-center gap-2">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                    <span>${b}</span>
+                </li>
+            `).join("");
+
+            // Reseta estado do formulário
+            document.getElementById("form-candidatura").reset();
+            document.getElementById("candidato-cnh").value = vaga.cnh;
+            document.getElementById("area-formulario-candidatura").classList.remove("hidden");
+            document.getElementById("feedback-candidatura").classList.add("hidden");
+
+            document.getElementById("modal-vaga").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function fecharModalVaga() {
+            document.getElementById("modal-vaga").classList.add("hidden");
+        }
+
+        // Processa o envio da candidatura
+        function enviarCandidatura(event) {
+            event.preventDefault();
+            const nome = document.getElementById("candidato-nome").value;
+            const telefone = document.getElementById("candidato-telefone").value;
+            const vagaTitulo = document.getElementById("modal-titulo").textContent;
+            const empresa = document.getElementById("modal-empresa").textContent.split("•")[0].trim();
+
+            document.getElementById("area-formulario-candidatura").classList.add("hidden");
+            const feedback = document.getElementById("feedback-candidatura");
+            document.getElementById("feedback-texto").textContent =
+                `Obrigado, ${nome}! Seus dados para a vaga de ${vagaTitulo} foram encaminhados para ${empresa}. Fique atento ao seu WhatsApp (${telefone}).`;
+            feedback.classList.remove("hidden");
+        }
+
+        // Funções do Modal de Publicar Nova Vaga
+        function abrirModalPublicar() {
+            document.getElementById("modal-publicar").classList.remove("hidden");
+        }
+
+        function fecharModalPublicar() {
+            document.getElementById("modal-publicar").classList.add("hidden");
+        }
+
+        function adicionarNovaVaga(event) {
+            event.preventDefault();
+            const novaVaga = {
+                id: Date.now(),
+                titulo: document.getElementById("nova-titulo").value,
+                empresa: document.getElementById("nova-empresa").value,
+                cidade: document.getElementById("nova-cidade").value,
+                cnh: document.getElementById("nova-cnh").value,
+                ear: document.getElementById("nova-ear").value,
+                salario: document.getElementById("nova-salario").value,
+                tipo: "CLT",
+                escala: "A combinar na entrevista",
+                publicadoHa: "Agora mesmo",
+                descricao: document.getElementById("nova-descricao").value,
+                beneficios: ["Vale Transporte", "Vale Alimentação", "Registro em Carteira (CLT)"]
+            };
+
+            vagas.unshift(novaVaga);
+            localStorage.setItem('rotacerta_vagas', JSON.stringify(vagas));
+            event.target.reset();
+            fecharModalPublicar();
+            limparFiltros();
+        }
+    </script>
+</body>
+</html>
